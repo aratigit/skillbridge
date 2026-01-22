@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Worker Registration | SkillBridge</title>
+    <link rel="stylesheet" href="resister_worker.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="login-container">
+
+    <!-- LEFT INFO PANEL -->
+    <div class="login-info">
+        <h1>SkillBridge</h1>
+        <p>
+            Register as a skilled worker<br>
+            Get verified. Get hired. Get paid.
+        </p>
+    </div>
+
+    <!-- RIGHT FORM -->
+    <div class="login-box">
+        <h2>Worker Registration</h2>
+        <p class="subtitle">Create your professional worker profile</p>
+
+        <form>
+
+            <!-- PERSONAL DETAILS -->
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter full name" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" placeholder="Enter mobile number" required>
+
+            <label>Email Address</label>
+            <input type="email" placeholder="example@email.com" required>
+
+            <!-- SKILL DETAILS -->
+            <label>Primary Skill</label>
+            <select required>
+                <option value="">Select Skill</option>
+                <option>Electrician</option>
+                <option>Plumber</option>
+                <option>Carpenter</option>
+                <option>Painter</option>
+                <option>Cleaner</option>
+                <option>Mechanic</option>
+            </select>
+
+            <label>Experience (Years)</label>
+            <input type="number" min="0" max="40" required>
+
+            <!-- LOCATION -->
+             <button type="button" class="location-btn" onclick="detectLocation()">
+                📍 Detect Location
+            </button>
+            <label>State</label>
+            <input type="text" id="state" readonly>
+
+            <label>City</label>
+            <input type="text" id="city" readonly>
+
+            <label>Area / Village</label>
+            <input type="text" id="area" placeholder="Enter area">
+
+            
+
+            <!-- AVAILABILITY -->
+            <label>Availability</label>
+            <select required>
+                <option>Available Now</option>
+                <option>Part Time</option>
+                <option>Weekends Only</option>
+            </select>
+
+            <!-- ID VERIFICATION -->
+            <label>Government ID Proof</label>
+            <select required>
+                <option value="">Select ID Type</option>
+                <option>Aadhaar Card</option>
+                <option>PAN Card</option>
+                <option>Voter ID</option>
+                <option>Driving License</option>
+            </select>
+
+            <input type="file" accept=".jpg,.jpeg,.png,.pdf" required>
+
+            <!-- PASSWORD -->
+            <label>Password</label>
+            <input type="password" placeholder="Create password" required>
+
+            <label>Confirm Password</label>
+            <input type="password" placeholder="Confirm password" required>
+
+            <!-- DECLARATION -->
+            <label class="checkbox">
+                <input type="checkbox" required>
+                I declare that the above information is true and the uploaded ID belongs to me
+            </label>
+
+            <!-- SUBMIT -->
+            <button type="submit">Register as Worker</button>
+
+            <p class="register-link">
+                Already registered?
+                <a href="login_option.html">Login</a>
+            </p>
+
+        </form>
+    </div>
+
+</div>
+
+<!-- LOCATION SCRIPT -->
+<script>
+function detectLocation() {
+    if (!navigator.geolocation) {
+        alert("Geolocation not supported");
+        return;
+    }
+
+    navigator.geolocation.getCurrentPosition(success, error);
+}
+
+function success(position) {
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+
+    fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=en`)
+        .then(res => res.json())
+        .then(data => {
+            const a = data.address || {};
+
+            document.getElementById("state").value =
+                a.state || "";
+
+            document.getElementById("city").value =
+                a.city ||
+                a.town ||
+                a.municipality ||
+                a.county ||
+                a.state_district ||
+                "";
+
+            document.getElementById("area").value =
+                a.suburb ||
+                a.neighbourhood ||
+                a.residential ||
+                a.village ||
+                a.hamlet ||
+                a.locality ||
+                "";
+        });
+}
+
+function error() {
+    alert("Location permission denied");
+}
+</script>
+
+</body>
+</html>

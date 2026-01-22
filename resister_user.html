@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create User Account | SkillBridge</title>
+    <link rel="stylesheet" href="resister_style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+
+<div class="login-container">
+
+    <!-- LEFT INFO SECTION -->
+    <div class="login-info">
+        <h1>SkillBridge</h1>
+        <p>
+            Create your user account<br>
+            and hire verified skilled workers easily.
+        </p>
+    </div>
+
+    <!-- RIGHT REGISTER FORM -->
+    <div class="login-box">
+        <h2>Create User Account</h2>
+        <p class="subtitle">Register as a service seeker</p>
+
+        <form>
+            <label>Full Name</label>
+            <input type="text" placeholder="Enter full name" required>
+
+            <label>Email Address</label>
+            <input type="email" placeholder="example@email.com" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" placeholder="Enter mobile number" required>
+            <button type="button" onclick="detectLocation()">
+    📍 Detect Location
+</button>
+            
+            <label>State</label>
+<label>State</label>
+<input type="text" id="state" readonly>
+
+<label>City</label>
+<input type="text" id="city" readonly>
+
+<label>Area / Village</label>
+<input type="text" id="area" placeholder="Enter area or village">
+
+
+
+           
+
+            <label>Password</label>
+            <input type="password" placeholder="Create password" required>
+
+            <label>Confirm Password</label>
+            <input type="password" placeholder="Confirm password" required>
+
+            <button type="submit">Create Account</button>
+
+            <p class="register-link">
+                Already have an account?
+                <a href="login_option.html">Login</a>
+            </p>
+        </form>
+    </div>
+
+</div>
+<script>
+function detectLocation() {
+    if (!navigator.geolocation) {
+        alert("Geolocation not supported");
+        return;
+    }
+    navigator.geolocation.getCurrentPosition(success, error);
+}
+
+function success(position) {
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+
+    fetch(
+        `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&accept-language=en`
+    )
+    .then(res => res.json())
+    .then(data => {
+        const a = data.address || {};
+
+        // STATE
+        document.getElementById("state").value =
+            a.state || "";
+
+        // CITY (fallback chain)
+        document.getElementById("city").value =
+            a.city ||
+            a.town ||
+            a.municipality ||
+            a.county ||
+            a.state_district ||
+            "";
+
+        // AREA / VILLAGE (extended fallback chain)
+        document.getElementById("area").value =
+            a.suburb ||
+            a.neighbourhood ||
+            a.residential ||
+            a.quarter ||
+            a.village ||
+            a.hamlet ||
+            a.locality ||
+            a.borough ||
+            "";
+    })
+    .catch(() => {
+        alert("Unable to fetch address");
+    });
+}
+
+function error() {
+    alert("Location permission denied");
+}
+</script>
+</body>
+</html>

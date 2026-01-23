@@ -30,14 +30,16 @@ body {
     background: linear-gradient(135deg, #27ae60, #2ecc71);
     color: white;
     padding: 50px;
+
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    align-items: flex-start;
+    justify-content: flex-start; /* 👈 TOP ALIGN */
 }
 
 .login-info h1 {
     font-size: 36px;
-    margin-bottom: 15px;
+    margin-bottom: 15px; /* spacing below title */
 }
 
 .login-info p {
